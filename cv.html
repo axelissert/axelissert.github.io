@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CV – Axel ISSERT – BTS SIO SISR</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #17324d;
+  --ink: #1c232b;
+  --grey: #4f5862;
+  --side: #eaf1f7;
+  --coral: #e4572e;
+  --coral-text: #b83c16;
+  --yellow: #f4d03f;
+  --teal: #1f8a84;
+  --blue: #2b6cb0;
+  --violet: #7b4fb3;
+  --rule: #d5dde5;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; background: #d9dee3; }
+
+body {
+  font-family: "Archivo", system-ui, sans-serif;
+  color: var(--ink);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.page {
+  width: 794px;
+  height: 1123px;
+  margin: 24px auto;
+  background: #fff;
+  display: grid;
+  grid-template-columns: 262px 1fr;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, .12);
+}
+
+.side {
+  background: var(--side);
+  padding: 40px 26px 40px 30px;
+  border-right: 6px solid var(--navy);
+}
+
+.photo { position: relative; width: 196px; margin: 0 0 30px; }
+.photo::before {
+  content: "";
+  position: absolute;
+  inset: 10px -10px -10px 10px;
+  background: var(--coral);
+}
+.photo img { position: relative; display: block; width: 196px; height: 252px; object-fit: cover; }
+
+.side h2 {
+  font: 500 12px/1 "IBM Plex Mono", monospace;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--navy);
+  margin: 0 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--navy);
+}
+
+.side section { margin-bottom: 24px; }
+
+.contact { list-style: none; margin: 0; padding: 0; font-size: 13.5px; line-height: 1.45; }
+.contact li { margin-bottom: 7px; }
+.contact span { display: block; font: 500 12px "IBM Plex Mono", monospace; color: var(--grey); }
+.contact a { color: var(--ink); text-decoration: none; }
+
+.group { margin-bottom: 11px; }
+.group b {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 5px;
+}
+.group b::before { content: ""; width: 10px; height: 10px; background: var(--c); }
+.chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.chips span {
+  font: 500 12px/1 "IBM Plex Mono", monospace;
+  background: #fff;
+  border-left: 3px solid var(--c);
+  padding: 5px 6px 4px;
+  color: var(--ink);
+}
+
+.soft { display: flex; flex-wrap: wrap; gap: 5px; }
+.soft span { font-size: 13px; background: var(--navy); color: #fff; padding: 3px 8px; }
+
+.main { padding: 42px 40px 40px 34px; }
+
+.kicker { font: 500 12px "IBM Plex Mono", monospace; color: var(--coral-text); letter-spacing: .04em; margin: 0 0 10px; }
+
+h1 {
+  margin: 0;
+  font-size: 50px;
+  line-height: .95;
+  font-weight: 800;
+  letter-spacing: -.03em;
+  color: var(--navy);
+  font-variation-settings: "wdth" 115;
+}
+
+.role { margin: 12px 0 14px; font-size: 18px; font-weight: 600; }
+.role mark { background: linear-gradient(transparent 50%, var(--yellow) 50%, var(--yellow) 92%, transparent 92%); color: inherit; padding: 0 3px; }
+
+.intro { margin: 0 0 22px; font-size: 14.5px; line-height: 1.55; color: var(--grey); }
+
+.main h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font: 500 12px/1 "IBM Plex Mono", monospace;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--navy);
+  margin: 0 0 10px;
+}
+.main h2::before { content: ""; width: 12px; height: 12px; background: var(--coral); flex: none; }
+.main h2::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
+
+.main section { margin-bottom: 20px; }
+
+.line { display: grid; grid-template-columns: 118px 1fr; gap: 12px; padding: 5px 0; font-size: 14px; line-height: 1.4; }
+.line time { white-space: nowrap; font: 500 12px/1.6 "IBM Plex Mono", monospace; color: var(--coral-text); }
+.line strong { font-weight: 700; }
+.main em { font-style: normal; color: var(--grey); }
+
+.job { border-left: 3px solid var(--yellow); padding: 6px 0 6px 12px; margin-bottom: 8px; }
+.job strong { font-size: 15px; }
+.todo { display: inline-block; margin-top: 4px; font-size: 13px; background: #fff6cc; outline: 1px dashed #b38f00; padding: 0 6px; }
+
+.sub { font: 500 12px "IBM Plex Mono", monospace; color: var(--grey); margin: 6px 0 2px; }
+
+.proj { display: grid; grid-template-columns: 118px 1fr; gap: 12px; padding: 5px 0; font-size: 14px; line-height: 1.4; }
+.proj .tag { font: 500 12px/1.6 "IBM Plex Mono", monospace; color: var(--teal); }
+
+.seasonal { margin: 0; font-size: 14px; line-height: 1.55; }
+.seasonal span { color: var(--coral); font-weight: 700; padding: 0 4px; }
+
+
+.actions-cv { max-width: 794px; margin: 24px auto 0; display: flex; gap: 10px; justify-content: flex-end; font-family: "IBM Plex Mono", monospace; }
+.actions-cv a, .actions-cv button { font: 500 13px "IBM Plex Mono", monospace; border: 1px solid #17324d; background: #fff; color: #17324d; padding: 10px 14px; cursor: pointer; text-decoration: none; }
+.actions-cv button { background: #17324d; color: #fff; }
+@media print { .actions-cv { display: none; } }
+@media (max-width: 840px) { .page { transform-origin: top left; } }
+
+@page { size: A4; margin: 0; }
+
+@media print {
+  html, body { background: #fff; }
+  .page { margin: 0; box-shadow: none; width: 210mm; height: 297mm; }
+}
+</style>
+</head>
+<body>
+<div class="actions-cv"><a href="index.html">← Portfolio</a><button type="button" onclick="window.print()">Télécharger en PDF</button></div>
+<article class="page">
+
+<aside class="side">
+<figure class="photo"><img src="photo.jpg" alt="Photo d'Axel Issert"></figure>
+
+<section>
+<h2>Contact</h2>
+<ul class="contact">
+<li><span>E-mail</span><a href="mailto:axel.issert2@gmail.com">axel.issert2@gmail.com</a></li>
+<li><span>Téléphone</span><a href="tel:+33778664422">07 78 66 44 22</a></li>
+<li><span>Secteur</span>Saint-Bauzille-de-Putois · Montpellier</li>
+<li><span>Mobilité</span>Permis B</li>
+</ul>
+</section>
+
+<section>
+<h2>Compétences</h2>
+<div class="group" style="--c: var(--blue)"><b>Réseau</b><div class="chips"><span>VLAN 802.1Q</span><span>pfSense</span><span>DHCP / DNS</span><span>LACP</span></div></div>
+<div class="group" style="--c: var(--teal)"><b>Systèmes</b><div class="chips"><span>Proxmox VE</span><span>Windows Server · AD</span><span>Debian</span><span>WAPT</span></div></div>
+<div class="group" style="--c: var(--coral)"><b>Services</b><div class="chips"><span>GLPI</span><span>Zabbix</span><span>HAProxy</span></div></div>
+<div class="group" style="--c: var(--violet)"><b>Scripts et web</b><div class="chips"><span>Bash</span><span>PowerShell</span><span>HTML / CSS / JS</span></div></div>
+</section>
+
+<section>
+<h2>Savoir-être</h2>
+<div class="soft"><span>Discipline</span><span>À l'écoute</span><span>Autonomie</span><span>Travail d'équipe</span></div>
+</section>
+</aside>
+
+<main class="main">
+<p class="kicker">BTS SIO · option SISR · 2e année</p>
+<h1>Axel ISSERT</h1>
+<p class="role">Alternant chez <mark>EMITY</mark></p>
+<p class="intro">Avec mon équipe de BTS, je monte en ce moment une infrastructure complète sur un serveur HP ProLiant : Proxmox VE en RAID 10, pfSense, VLAN, Active Directory.</p>
+
+<section>
+<h2>Formation</h2>
+<div class="line"><time>2025 → 2027</time><div><strong>BTS SIO option SISR</strong> <em>· en alternance chez EMITY</em></div></div>
+<div class="line"><time>2024</time><div><strong>Bac pro Systèmes numériques</strong> <em>· obtenu</em></div></div>
+<div class="line"><time>2021</time><div><strong>Diplôme national du brevet</strong></div></div>
+</section>
+
+<section>
+<h2>Expérience</h2>
+<div class="job"><strong>EMITY</strong> <em>· alternance 2025 → 2027, service support technique</em><br><span style="font-size:13.5px;color:var(--grey)">Support des logiciels E-Manager et EClick · montage de Raspberry Pi et de mini-PC NUC Giada pour les clients · installation du logiciel via SSH</span></div>
+<p class="sub">Stages · Bac pro Systèmes numériques</p>
+<div class="line"><time>mars–avr. 2024</time><div><strong>Clim Factory</strong> <em>· marketing digital, création de sites web et d'une boutique en ligne</em></div></div>
+<div class="line"><time>nov.–déc. 2023</time><div><strong>Valimeca</strong> <em>· fabrication de pièces mécaniques de précision, modélisation 3D</em></div></div>
+<div class="line"><time>janv.–févr. 2023</time><div><strong>Celectron</strong> <em>· montage de cartes électroniques, test de faisceaux électriques</em></div></div>
+<div class="line"><time>mai–juin 2022</time><div><strong>EGC Espace</strong> <em>· fabrication d'antennes paraboliques, essais d'émission en chambre</em></div></div>
+<div class="line"><time>mai–juin 2022</time><div><strong>MGP</strong> <em>· fabrication de pièces mécaniques de précision, modélisation 3D</em></div></div>
+<div class="line"><time>nov.–déc. 2021</time><div><strong>Ordidoc</strong> <em>· réparation de téléphones, montage de PC, installation de logiciels</em></div></div>
+</section>
+
+<section>
+<h2>Projets BTS</h2>
+<div class="proj"><span class="tag">Équipe de 4</span><div><strong>Infrastructure M2L</strong> <em>· Proxmox VE sur RAID 10, pfSense, VLAN, LACP, AD DS</em></div></div>
+<div class="proj"><span class="tag">PPE2</span><div><strong>VÉLANNE</strong> <em>· segmentation d'un réseau en VLAN</em></div></div>
+<div class="proj"><span class="tag">Binôme</span><div><strong>NovaServices</strong> <em>· mise à disposition d'un portail de support GLPI</em></div></div>
+</section>
+
+<section>
+<h2>Jobs saisonniers</h2>
+<p class="seasonal">Hôte de caisse, Intermarché<span>/</span>Cabinier, serveur et ménage, Grotte des Demoiselles<span>/</span>Emballage boucherie et mise en rayon<span>/</span>Récolte d'oignons</p>
+</section>
+</main>
+
+</article>
+</body>
+</html>

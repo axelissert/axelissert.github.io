@@ -6,7 +6,7 @@ const PROFIL = {
   alternanceDates: "2025 → 2027",
   email: "axel.issert@my-digital-school.org",
   github: "https://github.com/axelissert",
-  cv: "cv.pdf"
+  cv: "cv.html"
 };
 
 document.querySelectorAll("[data-cfg]").forEach((el) => {
