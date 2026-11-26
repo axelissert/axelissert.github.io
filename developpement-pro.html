@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Développement professionnel · Axel ISSERT · BTS SIO SISR</title>
+<meta name="description" content="Veille technologique, autoformation, certification PIX et projet professionnel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="top">
+<div class="wrap">
+<a class="brand" href="index.html"><span data-cfg="prenom">Axel</span> <span data-cfg="nom">ISSERT</span><small>SISR</small></a>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+<ul class="nav" id="nav">
+<li><a href="index.html">Accueil</a></li>
+<li><a href="parcours.html">Parcours</a></li>
+<li><a href="realisations.html">Réalisations</a></li>
+<li><a href="competences.html">Compétences</a></li>
+<li><a href="developpement-pro.html" aria-current="page">Développement pro</a></li>
+<li><a href="synthese.html">Synthèse E5</a></li>
+<li><a href="index.html#contact">Contact</a></li>
+</ul>
+</div>
+</header>
+<main id="main">
+
+<section class="page-head">
+<div class="wrap">
+<p class="kicker">Développement professionnel · B1.6</p>
+<h1>Me former, suivre, progresser</h1>
+<p class="lede">Comment je me tiens à jour, où je me forme en dehors des cours, et ce que je vise après le BTS.</p>
+</div>
+</section>
+<section class="block">
+<div class="wrap">
+<div class="facts">
+<div><span>Veille</span><strong>Feedly (flux RSS) et alertes Google</strong></div>
+<div><span>Autoformation</span><strong>Chaîne YouTube IT-Connect et IA</strong></div>
+<div><span>Certification</span><strong>PIX</strong></div>
+<div><span>Identité</span><strong>Portfolio et GitHub</strong></div>
+</div>
+</div>
+</section>
+<section class="block">
+<div class="wrap">
+<div class="block-head"><span class="n">01</span><h2>Veille : virtualisation open source après VMware</h2></div>
+<div class="prose" style="margin-bottom:28px">
+<p>Depuis le rachat de VMware par Broadcom, beaucoup d'organisations se tournent vers Proxmox VE, l'hyperviseur de notre projet M2L. Les articles me remontent par <strong>Feedly</strong>, où je suis les flux RSS d'IT-Connect, du CERT-FR et de la presse spécialisée, et par des <strong>alertes Google</strong> sur « Proxmox » et « VMware Broadcom ». Je fais le tri une fois par semaine.</p>
+</div>
+<div>
+<article class="article"><span class="when">08/09/2026</span><div><h3>Proxmox VE : la faille CVE-2023-54391 est exploitée</h3><p>Contournement de l'authentification par l'API sur Proxmox VE 7.0 à 8.0 : un attaquant peut se connecter avec n'importe quel compte existant, root@pam compris, sans second facteur. Corrigé depuis 2023, mais les serveurs restés en version 7 sont toujours exposés et des tentatives d'exploitation sont observées.</p><p class="why"><strong>Pour moi :</strong> Pour notre hôte : rester sur la branche 9.x, ne jamais exposer l'interface :8006 hors du VLAN d'administration.</p><a class="src" href="https://www.it-connect.fr/proxmox-ve-cve-2023-54391-contournement-authentification/" target="_blank" rel="noopener">IT-Connect ↗</a></div></article><article class="article"><span class="when">06/07/2026</span><div><h3>Proxmox VE 9.2 est disponible</h3><p>Basée sur Debian 13 et le noyau Linux 7.0. Principale nouveauté : un équilibreur de charge dynamique dans le planificateur de ressources du cluster. Le SDN gagne WireGuard et BGP en natif.</p><p class="why"><strong>Pour moi :</strong> WireGuard intégré au SDN : à comparer avec notre lot VPN sur pfSense.</p><a class="src" href="https://www.it-connect.fr/proxmox-ve-9-2-est-disponible-quelles-sont-les-nouveautes/" target="_blank" rel="noopener">IT-Connect ↗</a></div></article><article class="article"><span class="when">11/2025</span><div><h3>La politique de licences de Broadcom pousse les entreprises vers Proxmox</h3><p>Le rachat de VMware et la refonte des licences accélèrent les migrations vers Proxmox. Revers observé : des migrations faites dans l'urgence et des hôtes mal mis à jour, donc de nouveaux risques.</p><p class="why"><strong>Pour moi :</strong> Une migration n'est terminée que si le suivi des mises à jour est en place.</p><a class="src" href="https://www.opensourceforu.com/2025/11/broadcoms-licensing-overhaul-sparks-surge-in-proxmox-adoption/" target="_blank" rel="noopener">OpenSource For You ↗</a></div></article><article class="article"><span class="when">2025</span><div><h3>De VMware à Proxmox VE : un plan d'évacuation pas à pas</h3><p>Migration d'une VM depuis un ESXi autonome avec l'outil d'import intégré à Proxmox : prérequis, connexion au datastore, conversion des disques.</p><p class="why"><strong>Pour moi :</strong> Cas concret à reproduire en lab avec une VM de test.</p><a class="src" href="https://www.storagereview.com/fr/review/esxi-to-pve" target="_blank" rel="noopener">StorageReview ↗</a></div></article>
+</div>
+<div class="prose" style="margin-top:28px">
+<p><strong>Ce que j'en retiens.</strong> Proxmox remplace VMware en production : la licence ne coûte plus rien, mais le suivi des versions et des correctifs repose entièrement sur l'administrateur. Proxmox VE 8 n'est plus maintenu depuis le 31 août 2026 : un hôte installé aujourd'hui doit partir sur la branche 9.</p>
+</div>
+</div>
+</section>
+<section class="block">
+<div class="wrap three">
+<div>
+<div class="block-head"><span class="n">02</span><h2>Autoformation</h2></div>
+<p>En plus des cours, je me forme sur la chaîne YouTube <strong>IT-Connect</strong> : tutoriels Proxmox, pfSense et Windows Server, que je refais ensuite dans mon lab. J'utilise aussi l'<strong>IA</strong> (Claude) pour comprendre un message d'erreur, me faire expliquer une commande ou relire une configuration, puis je vérifie dans mon lab.</p>
+</div>
+<div>
+<div class="block-head"><span class="n">03</span><h2>Certification</h2></div>
+<p><strong>PIX</strong> : certification des compétences numériques.</p>
+<p><span class="todo">Score et date à compléter</span></p>
+</div>
+<div>
+<div class="block-head"><span class="n">04</span><h2>Identité professionnelle</h2></div>
+<p>Ce portfolio et mon <a href="https://github.com/axelissert" data-href="github">GitHub</a>.</p>
+</div>
+</div>
+</section>
+<section class="block">
+<div class="wrap">
+<div class="block-head"><span class="n">05</span><h2>Compétences E5 cochées</h2></div>
+<ul class="comps"><li><b>B1.6</b><span>Mettre en place son environnement d'apprentissage personnel</span></li><li><b>B1.6</b><span>Mettre en œuvre des outils et stratégies de veille informationnelle</span></li><li><b>B1.6</b><span>Gérer son identité professionnelle</span></li><li><b>B1.6</b><span>Développer son projet professionnel</span></li></ul>
+</div>
+</section>
+<section class="block">
+<div class="wrap">
+<div class="block-head"><span class="n">06</span><h2>Projet futur</h2></div>
+<div class="method" style="max-width:720px">
+<span class="label y">Après 2027</span>
+<h3 style="font-size:22px;margin:16px 0 8px">Bachelor administration systèmes, réseaux et cybersécurité</h3>
+<p style="margin:0;color:var(--ink-2)">Je vise un bachelor administration systèmes, réseaux et cybersécurité après le BTS, pour aller vers l'administration d'infrastructures, de serveurs et de réseaux. <a href="parcours.html">Parcours →</a></p>
+</div>
+</div>
+</section>
+</main>
+<footer class="foot">
+<div class="wrap">
+<span>Portfolio · BTS SIO option SISR · épreuve E5 · session 2027</span>
+</div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Réalisations · Axel ISSERT · BTS SIO SISR</title>
+<meta name="description" content="Réalisations BTS SIO SISR : infrastructure M2L, VLAN, WAPT, GLPI, alternance EMITY.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="top">
+<div class="wrap">
+<a class="brand" href="index.html"><span data-cfg="prenom">Axel</span> <span data-cfg="nom">ISSERT</span><small>SISR</small></a>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+<ul class="nav" id="nav">
+<li><a href="index.html">Accueil</a></li>
+<li><a href="parcours.html">Parcours</a></li>
+<li><a href="realisations.html" aria-current="page">Réalisations</a></li>
+<li><a href="competences.html">Compétences</a></li>
+<li><a href="developpement-pro.html">Développement pro</a></li>
+<li><a href="synthese.html">Synthèse E5</a></li>
+<li><a href="index.html#contact">Contact</a></li>
+</ul>
+</div>
+</header>
+<main id="main">
+
+<section class="page-head">
+<div class="wrap">
+<p class="kicker">Réalisations · 8 entrées</p>
+<h1>Ce que j'ai monté</h1>
+<p class="lede">Projets de formation et réalisations en entreprise. Pour chacune : le contexte, ma part, les compétences E5 cochées et les documents.</p>
+</div>
+</section>
+<section class="block">
+<div class="wrap">
+<div class="filters" role="group" aria-label="Filtrer">
+<button type="button" data-f="all" aria-pressed="true">Tout</button>
+<button type="button" data-f="pro" aria-pressed="false">Entreprise</button>
+<button type="button" data-f="reseau" aria-pressed="false">Réseau</button>
+<button type="button" data-f="systeme" aria-pressed="false">Système</button>
+<button type="button" data-f="support" aria-pressed="false">Support</button>
+</div>
+<div class="rows">
+<a class="row" href="infra-m2l.html" data-cat="reseau systeme securite">
+<span class="num">01</span>
+<div><h3>Infrastructure M2L : de l'hyperviseur au poste client</h3><p>Projet d'équipe à quatre : monter l'infrastructure complète de la Maison des Ligues. 15 lots, de Proxmox au portail captif Wi-Fi. Mon lot : l'installation de Proxmox VE.</p><div><span class="tag mine">B1.1</span><span class="tag mine">B1.4</span><span class="tag mine">B1.5</span><span class="tag">Proxmox VE</span><span class="tag">RAID 10</span><span class="tag">pfSense</span><span class="tag">VLAN</span><span class="tag">LACP</span><span class="tag">AD DS</span></div></div>
+<div class="meta"><b>Oct. 2026 → en cours</b>Équipe de 4</div>
+<span class="arrow" aria-hidden="true">→</span>
+</a>
+<a class="row" href="#velanne" data-cat="reseau">
+<span class="num">02</span>
+<div><h3>VÉLANNE : segmentation d'un réseau en VLAN</h3><p>Découpage d'un réseau à plat en VLAN par service, configuration des ports access et trunk, routage inter-VLAN.</p><div><span class="tag mine">B1.1</span><span class="tag mine">B1.4</span><span class="tag mine">B1.5</span><span class="tag">802.1Q</span><span class="tag">Trunk / access</span><span class="tag">Routage inter-VLAN</span><span class="tag">Packet Tracer</span></div></div>
+<div class="meta"><b>2e année</b>PPE2</div>
+<span class="arrow" aria-hidden="true">→</span>
+</a>
+<a class="row" href="#deplog" data-cat="systeme">
+<span class="num">03</span>
+<div><h3>DEPLOG : déploiement de logiciels à distance avec WAPT</h3><p>Mise en place d'un serveur WAPT pour installer et mettre à jour les logiciels des postes sans se déplacer, avec inventaire des machines.</p><div><span class="tag mine">B1.1</span><span class="tag mine">B1.2</span><span class="tag mine">B1.5</span><span class="tag">WAPT</span><span class="tag">Windows</span><span class="tag">Inventaire</span><span class="tag">Paquets</span></div></div>
+<div class="meta"><b>1re année</b>PPE2</div>
+<span class="arrow" aria-hidden="true">→</span>
+</a>
+<a class="row" href="#novaservices" data-cat="support">
+<span class="num">04</span>
+<div><h3>NovaServices : mise à disposition d'un portail de support GLPI</h3><p>Projet fil rouge de 14 h en binôme : stratégie de déploiement de GLPI et kit d'accompagnement pour les utilisateurs du portail.</p><div><span class="tag mine">B1.2</span><span class="tag mine">B1.4</span><span class="tag mine">B1.5</span><span class="tag">GLPI</span><span class="tag">Ticketing</span><span class="tag">Conduite du changement</span><span class="tag">Documentation</span></div></div>
+<div class="meta"><b>2e année</b>Binôme</div>
+<span class="arrow" aria-hidden="true">→</span>
+</a>
+<a class="row" href="#galaxia" data-cat="reseau">
+<span class="num">05</span>
+<div><h3>GALAXIA : administration réseau d'une PME</h3><p>Étude de cas : DHCP, analyse de trames Wireshark, routage, répartition de charge HAProxy, scripts Bash et PowerShell.</p><div><span class="tag mine">B1.2</span><span class="tag mine">B1.5</span><span class="tag">DHCP</span><span class="tag">Wireshark</span><span class="tag">HAProxy</span><span class="tag">Bash</span><span class="tag">PowerShell</span></div></div>
+<div class="meta"><b>Étude de cas</b>Individuel</div>
+<span class="arrow" aria-hidden="true">→</span>
+</a>
+<a class="row" href="#portfolio" data-cat="support">
+<span class="num">06</span>
+<div><h3>Ce portfolio</h3><p>Site statique en HTML, CSS et JavaScript, sans framework, hébergé sur GitHub Pages. Support de l'épreuve E5.</p><div><span class="tag mine">B1.3</span><span class="tag mine">B1.6</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">GitHub Pages</span></div></div>
+<div class="meta"><b>2e année</b>Individuel</div>
+<span class="arrow" aria-hidden="true">→</span>
+</a>
+<a class="row" href="#emity-support" data-cat="support pro">
+<span class="num">07</span>
+<div><h3>EMITY : support technique des logiciels E-Manager et EClick</h3><p>Au service support technique d'EMITY, prise en charge des demandes des clients sur les logiciels E-Manager et EClick.</p><div><span class="tag mine">B1.2</span><span class="tag mine">B1.5</span><span class="tag">Support</span><span class="tag">E-Manager</span><span class="tag">EClick</span><span class="tag">Relation client</span></div></div>
+<div class="meta"><b>Alternance</b>EMITY</div>
+<span class="arrow" aria-hidden="true">→</span>
+</a>
+<a class="row" href="#emity-materiel" data-cat="systeme pro">
+<span class="num">08</span>
+<div><h3>EMITY : préparation du matériel client et installation par SSH</h3><p>Montage de Raspberry Pi et de mini-PC NUC Giada, installation du logiciel EMITY via SSH, avant expédition chez les clients.</p><div><span class="tag mine">B1.1</span><span class="tag mine">B1.5</span><span class="tag">Raspberry Pi</span><span class="tag">NUC Giada</span><span class="tag">SSH</span><span class="tag">Linux</span></div></div>
+<div class="meta"><b>Alternance</b>EMITY</div>
+<span class="arrow" aria-hidden="true">→</span>
+</a>
+</div>
+</div>
+</section>
+<section class="detail" id="velanne">
+<div class="wrap detail-grid">
+<div>
+<p class="meta-line">02 · PPE2 · 2e année</p>
+<h2>VÉLANNE : segmentation d'un réseau en VLAN</h2>
+<div class="prose" style="margin-top:18px">
+<p><strong>Contexte.</strong> Un réseau à plat où tous les services partagent le même domaine de diffusion : pas d'isolation, beaucoup de bruit, aucune maîtrise des flux.</p>
+<p><strong>Ce que j'ai fait.</strong> Plan de VLAN par service, configuration des ports en mode access pour les postes et trunk entre commutateurs, routage inter-VLAN, tests de connectivité entre segments.</p>
+</div>
+<div><span class="tag">802.1Q</span><span class="tag">Trunk / access</span><span class="tag">Routage inter-VLAN</span><span class="tag">Packet Tracer</span></div>
+</div>
+<div>
+<div class="box"><h3>Compétences E5 cochées</h3><ul class="comps"><li><b>B1.1</b><span>Recenser et identifier les ressources numériques</span></li><li><b>B1.1</b><span>Exploiter des référentiels, normes et standards adoptés par le prestataire informatique</span></li><li><b>B1.4</b><span>Planifier les activités</span></li><li><b>B1.5</b><span>Réaliser les tests d'intégration et d'acceptation d'un service</span></li><li><b>B1.5</b><span>Déployer un service</span></li></ul></div>
+<div class="box"><h3>Documents</h3><ul class="docs"><li data-doc="PDF"><a href="docs/velanne-dossier.pdf">Dossier VÉLANNE (PDF)</a><span class="todo">à déposer</span></li><li data-doc="PKT"><a href="docs/velanne-maquette.pkt">Maquette Packet Tracer</a><span class="todo">à déposer</span></li></ul></div>
+</div>
+</div>
+</section><section class="detail" id="deplog">
+<div class="wrap detail-grid">
+<div>
+<p class="meta-line">03 · PPE2 · 1re année</p>
+<h2>DEPLOG : déploiement de logiciels à distance avec WAPT</h2>
+<div class="prose" style="margin-top:18px">
+<p><strong>Contexte.</strong> Des postes installés et mis à jour un par un, à la main.</p>
+<p><strong>Ce que j'ai fait.</strong> Installation du serveur WAPT, déploiement de l'agent sur les postes, création et diffusion de paquets, suivi de l'état des machines depuis la console.</p>
+</div>
+<div><span class="tag">WAPT</span><span class="tag">Windows</span><span class="tag">Inventaire</span><span class="tag">Paquets</span></div>
+</div>
+<div>
+<div class="box"><h3>Compétences E5 cochées</h3><ul class="comps"><li><b>B1.1</b><span>Recenser et identifier les ressources numériques</span></li><li><b>B1.2</b><span>Traiter des demandes concernant les services réseau et système, applicatifs</span></li><li><b>B1.5</b><span>Réaliser les tests d'intégration et d'acceptation d'un service</span></li><li><b>B1.5</b><span>Déployer un service</span></li></ul></div>
+<div class="box"><h3>Documents</h3><ul class="docs"><li data-doc="PDF"><a href="docs/deplog-dossier.pdf">Dossier DEPLOG (PDF)</a><span class="todo">à déposer</span></li></ul></div>
+</div>
+</div>
+</section><section class="detail" id="novaservices">
+<div class="wrap detail-grid">
+<div>
+<p class="meta-line">04 · Binôme · 2e année</p>
+<h2>NovaServices : mise à disposition d'un portail de support GLPI</h2>
+<div class="prose" style="margin-top:18px">
+<p><strong>Contexte.</strong> Entreprise fictive qui veut centraliser ses demandes d'assistance.</p>
+<p><strong>Ce que j'ai fait.</strong> Dossier de stratégie de déploiement du portail GLPI (étapes, calendrier, risques) et kit d'accompagnement utilisateurs : ouvrir un ticket, suivre une demande, lire une réponse.</p>
+</div>
+<div><span class="tag">GLPI</span><span class="tag">Ticketing</span><span class="tag">Conduite du changement</span><span class="tag">Documentation</span></div>
+</div>
+<div>
+<div class="box"><h3>Compétences E5 cochées</h3><ul class="comps"><li><b>B1.2</b><span>Collecter, suivre et orienter des demandes</span></li><li><b>B1.4</b><span>Analyser les objectifs et les modalités d'organisation d'un projet</span></li><li><b>B1.4</b><span>Planifier les activités</span></li><li><b>B1.5</b><span>Déployer un service</span></li><li><b>B1.5</b><span>Accompagner les utilisateurs dans la mise en place d'un service</span></li></ul></div>
+<div class="box"><h3>Documents</h3><ul class="docs"><li data-doc="PDF"><a href="docs/novaservices-strategie.pdf">Dossier de stratégie de déploiement (PDF)</a><span class="todo">à déposer</span></li><li data-doc="PDF"><a href="docs/novaservices-kit-utilisateurs.pdf">Kit d'accompagnement utilisateurs (PDF)</a><span class="todo">à déposer</span></li></ul></div>
+</div>
+</div>
+</section><section class="detail" id="galaxia">
+<div class="wrap detail-grid">
+<div>
+<p class="meta-line">05 · Individuel · Étude de cas</p>
+<h2>GALAXIA : administration réseau d'une PME</h2>
+<div class="prose" style="margin-top:18px">
+<p><strong>Contexte.</strong> PME fictive, sujet de type examen.</p>
+<p><strong>Ce que j'ai fait.</strong> Configuration DHCP, lecture de captures Wireshark, tables de routage, répartition de charge avec HAProxy, scripts Bash et PowerShell d'administration.</p>
+</div>
+<div><span class="tag">DHCP</span><span class="tag">Wireshark</span><span class="tag">HAProxy</span><span class="tag">Bash</span><span class="tag">PowerShell</span></div>
+</div>
+<div>
+<div class="box"><h3>Compétences E5 cochées</h3><ul class="comps"><li><b>B1.2</b><span>Traiter des demandes concernant les services réseau et système, applicatifs</span></li><li><b>B1.5</b><span>Réaliser les tests d'intégration et d'acceptation d'un service</span></li></ul></div>
+<div class="box"><h3>Documents</h3><ul class="docs"><li data-doc="PDF"><a href="docs/galaxia-compte-rendu.pdf">Compte rendu GALAXIA (PDF)</a><span class="todo">à déposer</span></li></ul></div>
+</div>
+</div>
+</section><section class="detail" id="portfolio">
+<div class="wrap detail-grid">
+<div>
+<p class="meta-line">06 · Individuel · 2e année</p>
+<h2>Ce portfolio</h2>
+<div class="prose" style="margin-top:18px">
+<p><strong>Contexte.</strong> Présenter mes réalisations au jury et aux recruteurs.</p>
+<p><strong>Ce que j'ai fait.</strong> Site multipage écrit à la main, versionné avec Git, publié sur GitHub Pages, lisible sur téléphone.</p>
+</div>
+<div><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">GitHub Pages</span></div>
+</div>
+<div>
+<div class="box"><h3>Compétences E5 cochées</h3><ul class="comps"><li><b>B1.3</b><span>Participer à la valorisation de l'image de l'organisation sur les médias numériques en tenant compte du cadre juridique et des enjeux économiques</span></li><li><b>B1.3</b><span>Participer à l'évolution d'un site Web exploitant les données de l'organisation</span></li><li><b>B1.6</b><span>Gérer son identité professionnelle</span></li></ul></div>
+<div class="box"><h3>Documents</h3><ul class="docs"><li><a href="https://github.com/axelissert/axelissert.github.io">Dépôt GitHub du site</a><span>lien</span></li></ul></div>
+</div>
+</div>
+</section><section class="detail" id="emity-support">
+<div class="wrap detail-grid">
+<div>
+<p class="meta-line">07 · EMITY · Alternance</p>
+<h2>EMITY : support technique des logiciels E-Manager et EClick</h2>
+<div class="prose" style="margin-top:18px">
+<p><strong>Contexte.</strong> Les clients d'EMITY utilisent les logiciels E-Manager et EClick et contactent le support quand ils rencontrent un problème ou ont une demande.</p>
+<p><strong>Ce que j'ai fait.</strong> Réception des demandes clients, diagnostic, résolution ou transmission, suivi jusqu'à la clôture.</p>
+</div>
+<div><span class="tag">Support</span><span class="tag">E-Manager</span><span class="tag">EClick</span><span class="tag">Relation client</span></div>
+</div>
+<div>
+<div class="box"><h3>Compétences E5 cochées</h3><ul class="comps"><li><b>B1.2</b><span>Collecter, suivre et orienter des demandes</span></li><li><b>B1.2</b><span>Traiter des demandes concernant les applications</span></li><li><b>B1.5</b><span>Accompagner les utilisateurs dans la mise en place d'un service</span></li></ul></div>
+<div class="box"><h3>Documents</h3><ul class="docs"><li data-doc="PDF"><a href="docs/emity-ticket-anonymise.pdf">Exemple de demande traitée, anonymisé (PDF)</a><span class="todo">à déposer</span></li></ul></div>
+</div>
+</div>
+</section><section class="detail" id="emity-materiel">
+<div class="wrap detail-grid">
+<div>
+<p class="meta-line">08 · EMITY · Alternance</p>
+<h2>EMITY : préparation du matériel client et installation par SSH</h2>
+<div class="prose" style="margin-top:18px">
+<p><strong>Contexte.</strong> Chaque client reçoit un boîtier prêt à l'emploi : il doit fonctionner dès le branchement.</p>
+<p><strong>Ce que j'ai fait.</strong> Montage du matériel (Raspberry Pi, mini-PC NUC Giada), connexion en SSH, installation du logiciel, vérification avant envoi.</p>
+</div>
+<div><span class="tag">Raspberry Pi</span><span class="tag">NUC Giada</span><span class="tag">SSH</span><span class="tag">Linux</span></div>
+</div>
+<div>
+<div class="box"><h3>Compétences E5 cochées</h3><ul class="comps"><li><b>B1.1</b><span>Recenser et identifier les ressources numériques</span></li><li><b>B1.5</b><span>Réaliser les tests d'intégration et d'acceptation d'un service</span></li><li><b>B1.5</b><span>Déployer un service</span></li></ul></div>
+<div class="box"><h3>Documents</h3><ul class="docs"><li data-doc="PDF"><a href="docs/emity-procedure-preparation.pdf">Procédure de préparation d'un boîtier (PDF)</a><span class="todo">à déposer</span></li></ul></div>
+</div>
+</div>
+</section>
+</main>
+<footer class="foot">
+<div class="wrap">
+<span>Portfolio · BTS SIO option SISR · épreuve E5 · session 2027</span>
+</div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

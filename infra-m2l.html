@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Infrastructure M2L · Axel ISSERT · BTS SIO SISR</title>
+<meta name="description" content="Projet d'équipe : infrastructure M2L sous Proxmox VE, pfSense, VLAN, LACP.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="top">
+<div class="wrap">
+<a class="brand" href="index.html"><span data-cfg="prenom">Axel</span> <span data-cfg="nom">ISSERT</span><small>SISR</small></a>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+<ul class="nav" id="nav">
+<li><a href="index.html">Accueil</a></li>
+<li><a href="parcours.html">Parcours</a></li>
+<li><a href="realisations.html" aria-current="page">Réalisations</a></li>
+<li><a href="competences.html">Compétences</a></li>
+<li><a href="developpement-pro.html">Développement pro</a></li>
+<li><a href="synthese.html">Synthèse E5</a></li>
+<li><a href="index.html#contact">Contact</a></li>
+</ul>
+</div>
+</header>
+<main id="main">
+
+<section class="page-head">
+<div class="wrap">
+<p class="kicker"><a href="realisations.html">Réalisations</a> / 01 · projet d'équipe</p>
+<h1>Infrastructure M2L</h1>
+<p class="lede">Monter, à quatre, l'infrastructure complète de la Maison des Ligues de Lorraine sur un seul serveur physique : virtualisation, réseau segmenté, annuaire, services, supervision.</p>
+</div>
+</section>
+
+<section class="block">
+<div class="wrap">
+<div class="facts">
+<div><span>Équipe</span><strong>Axel, Valentin, Franck, Romane</strong></div>
+<div><span>Démarrage</span><strong>16 octobre 2026</strong></div>
+<div><span>Matériel</span><strong>HP ProLiant ML350 Gen9, switch manageable, bornes Wi-Fi</strong></div>
+<div><span>Ma part</span><strong>Lot 01 Proxmox + RAID 10, lot 04 pfSense</strong></div>
+</div>
+</div>
+</section>
+
+<section class="block">
+<div class="wrap">
+<div class="block-head" id="schema"><span class="n">01</span><h2>Schéma</h2></div>
+<figure class="topo" style="margin:0">
+<svg viewBox="0 0 1000 560" role="img" aria-label="Schéma de l'infrastructure M2L : Internet, box, pfSense, switch cœur en VLAN, serveur Proxmox relié en LACP, segments utilisateurs et Wi-Fi.">
+<defs>
+<style>
+.b{fill:#fff;stroke:#14171a;stroke-width:1.5}
+.bh{fill:#f4d03f;stroke:#14171a;stroke-width:1.5}
+.bw{fill:#eff1f2;stroke:#14171a;stroke-width:1.5}
+.t{font:600 15px Archivo,sans-serif;fill:#14171a}
+.s{font:400 12px 'IBM Plex Mono',monospace;fill:#4a5058}
+.l{stroke:#14171a;stroke-width:1.5;fill:none}
+.d{stroke:#14171a;stroke-width:1.5;fill:none;stroke-dasharray:5 4}
+.vl{font:500 11px 'IBM Plex Mono',monospace;fill:#14171a}
+</style>
+</defs>
+<rect class="bw" x="20" y="40" width="150" height="58"/>
+<text class="t" x="36" y="66">Internet</text>
+<text class="s" x="36" y="85">FAI</text>
+<line class="l" x1="95" y1="98" x2="95" y2="170"/>
+<rect class="b" x="20" y="170" width="150" height="58"/>
+<text class="t" x="36" y="196">Box</text>
+<text class="s" x="36" y="215">routeur FAI</text>
+<line class="l" x1="170" y1="199" x2="230" y2="199"/>
+<text class="vl" x="176" y="190">WAN</text>
+<rect class="bh" x="230" y="160" width="180" height="78"/>
+<text class="t" x="246" y="187">pfSense</text>
+<text class="s" x="246" y="206">pare-feu · routage</text>
+<text class="s" x="246" y="223">VPN WireGuard/OpenVPN</text>
+<line class="l" x1="410" y1="199" x2="470" y2="199"/>
+<text class="vl" x="416" y="190">LAN</text>
+<rect class="b" x="470" y="160" width="170" height="78"/>
+<text class="t" x="486" y="187">Switch cœur</text>
+<text class="s" x="486" y="206">802.1Q</text>
+<text class="s" x="486" y="223">trunk / access</text>
+<line class="l" x1="640" y1="190" x2="700" y2="190"/>
+<line class="l" x1="640" y1="208" x2="700" y2="208"/>
+<text class="vl" x="642" y="180">LACP</text>
+<text class="vl" x="644" y="230">bond</text>
+<rect class="bw" x="700" y="20" width="280" height="370"/>
+<rect class="bh" x="700" y="20" width="280" height="62"/>
+<text class="t" x="716" y="46">Proxmox VE · RAID 10</text>
+<text class="s" x="716" y="66">HP ProLiant ML350 Gen9 · mon lot</text>
+<rect class="b" x="716" y="96" width="248" height="34"/><text class="s" x="728" y="118">VM  Windows Server 2025 · AD</text>
+<rect class="b" x="716" y="136" width="248" height="34"/><text class="s" x="728" y="158">VM  pfSense</text>
+<rect class="b" x="716" y="176" width="248" height="34"/><text class="s" x="728" y="198">VM  TrueNAS · FTP</text>
+<rect class="b" x="716" y="216" width="248" height="34"/><text class="s" x="728" y="238">VM  iRedMail</text>
+<rect class="b" x="716" y="256" width="248" height="34"/><text class="s" x="728" y="278">LXC GLPI · Zabbix</text>
+<rect class="b" x="716" y="296" width="248" height="34"/><text class="s" x="728" y="318">LXC Apache · HAProxy</text>
+<rect class="b" x="716" y="336" width="248" height="34"/><text class="s" x="728" y="358">LXC Pi-hole + Unbound · bind9</text>
+<path class="d" d="M320 160 V120 H700"/>
+<text class="vl" x="430" y="112">pfSense tourne en VM sur l'hôte</text>
+<line class="l" x1="555" y1="238" x2="555" y2="300"/>
+<line class="l" x1="120" y1="300" x2="610" y2="300"/>
+<line class="l" x1="120" y1="300" x2="120" y2="330"/>
+<line class="l" x1="285" y1="300" x2="285" y2="330"/>
+<line class="l" x1="450" y1="300" x2="450" y2="330"/>
+<line class="l" x1="610" y1="300" x2="610" y2="330"/>
+<rect class="b" x="40" y="330" width="160" height="70"/><text class="t" x="54" y="356">VLAN 10</text><text class="s" x="54" y="376">Administration</text>
+<rect class="b" x="205" y="330" width="160" height="70"/><text class="t" x="219" y="356">VLAN 20</text><text class="s" x="219" y="376">Serveurs</text>
+<rect class="b" x="370" y="330" width="160" height="70"/><text class="t" x="384" y="356">VLAN 30</text><text class="s" x="384" y="376">Utilisateurs</text>
+<rect class="b" x="535" y="330" width="150" height="70"/><text class="t" x="549" y="356">VLAN 40</text><text class="s" x="549" y="376">Wi-Fi invités</text>
+<line class="l" x1="450" y1="400" x2="450" y2="460"/>
+<rect class="bw" x="370" y="460" width="160" height="58"/><text class="t" x="384" y="485">Postes clients</text><text class="s" x="384" y="504">DHCP · GPO</text>
+<line class="l" x1="610" y1="400" x2="610" y2="460"/>
+<rect class="bw" x="535" y="460" width="150" height="58"/><text class="t" x="549" y="485">Bornes Wi-Fi</text><text class="s" x="549" y="504">portail captif</text>
+</svg>
+<figcaption>Vue logique. En jaune : les éléments dont je suis responsable.</figcaption>
+</figure>
+</div>
+</section>
+
+<section class="block">
+<div class="wrap two">
+<div>
+<div class="block-head"><span class="n">02</span><h2>Mon lot : Proxmox sur RAID 10</h2></div>
+<div class="prose">
+<p>Tout le reste du projet tourne sur cet hôte. S'il tombe ou s'il est mal dimensionné, les quatorze autres lots s'arrêtent.</p>
+<h3>Pourquoi RAID 10</h3>
+<p>Le miroir protège contre la perte d'un disque par paire, la répartition apporte du débit en écriture pour plusieurs VM en parallèle. On sacrifie la moitié de la capacité brute, ce qui reste acceptable pour un lab.</p>
+<h3>Étapes</h3>
+<ul>
+<li>Création de la grappe RAID 10 sur le contrôleur du ML350.</li>
+<li>Installation de Proxmox VE en bare metal, adresse de gestion fixe.</li>
+<li>Pont réseau <span class="mono">vmbr0</span> rendu VLAN-aware pour porter les VLAN du cœur.</li>
+<li>Stockage des disques de VM, modèles LXC, accès pour le reste de l'équipe.</li>
+</ul>
+<h3>Point de vigilance</h3>
+<p>ZFS veut voir les disques en direct. Sur un RAID matériel, il perd sa capacité à détecter et corriger les erreurs. Avec le RAID 10 du contrôleur, LVM-thin est le choix cohérent.</p>
+</div>
+</div>
+<div>
+<div class="block-head"><span class="n">03</span><h2>Plan VLAN</h2></div>
+<div class="table-box">
+<table>
+<thead><tr><th>VLAN</th><th>Nom</th><th>Réseau</th><th>Contenu</th></tr></thead>
+<tbody>
+<tr><td class="mono">10</td><td>ADMIN</td><td class="mono">10.1.0.0/24</td><td>Interface Proxmox, gestion du switch</td></tr>
+<tr><td class="mono">20</td><td>SERVEURS</td><td class="mono">10.1.20.0/24</td><td>AD, DNS, GLPI, Zabbix, mail</td></tr>
+<tr><td class="mono">30</td><td>UTILISATEURS</td><td class="mono">10.1.30.0/24</td><td>Postes des ligues, DHCP</td></tr>
+<tr><td class="mono">40</td><td>WIFI</td><td class="mono">10.1.40.0/24</td><td>Invités, portail captif</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note" style="margin-top:16px">Le routage entre VLAN passe par pfSense : chaque VLAN a sa sous-interface et ses règles. Les invités du Wi-Fi n'atteignent que la sortie Internet.</p>
+<div class="block-head" style="margin-top:40px"><span class="n">04</span><h2>Lot 04 : pfSense</h2></div>
+<div class="prose">
+<p>VM à deux interfaces : WAN vers la box, LAN en trunk vers le switch cœur. C'est le point de passage de tous les flux entre segments, et la base du lot VPN.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="block">
+<div class="wrap">
+<div class="block-head"><span class="n">05</span><h2>Les 15 lots du projet</h2><span class="aside">Phase 1 : socle. Phase 2 : services qui en dépendent.</span></div>
+<div class="table-box">
+<table>
+<thead><tr><th>#</th><th>Lot</th><th>Ce qui est installé</th><th>Phase</th><th>Responsable</th></tr></thead>
+<tbody>
+<tr class="mine"><td class="mono">01</td><td><strong>Proxmox VE sur RAID 10</strong></td><td>Installation bare metal sur le serveur physique, stockage LVM-thin ou ZFS</td><td class="mono c">1</td><td><span class="tag mine">Moi</span></td></tr>
+<tr><td class="mono">02</td><td><strong>Windows Server 2025</strong></td><td>VM sur le cluster Proxmox : AD DS, DNS, DHCP, GPO, partages SMB</td><td class="mono c">1</td><td>Équipe</td></tr>
+<tr><td class="mono">03</td><td><strong>Bloqueur de pub et cache DNS</strong></td><td>LXC Debian, Pi-hole ou AdGuard Home, Unbound en cache, DNS Windows en redirecteur</td><td class="mono c">2</td><td>Équipe</td></tr>
+<tr class="mine"><td class="mono">04</td><td><strong>Routeur pfSense</strong></td><td>VM, interface WAN vers la box, interface LAN sur les VLAN du cœur de réseau</td><td class="mono c">1</td><td><span class="tag mine">Moi</span></td></tr>
+<tr><td class="mono">05</td><td><strong>Serveur VPN</strong></td><td>Paquet OpenVPN ou WireGuard ajouté à pfSense</td><td class="mono c">2</td><td>Équipe</td></tr>
+<tr><td class="mono">06</td><td><strong>Supervision Zabbix</strong></td><td>LXC ou VM Debian/Ubuntu avec MySQL</td><td class="mono c">1</td><td>Équipe</td></tr>
+<tr><td class="mono">07</td><td><strong>Serveur FTP TrueNAS</strong></td><td>VM TrueNAS, disque virtuel dédié (dataset), service FTP et utilisateurs locaux</td><td class="mono c">2</td><td>Équipe</td></tr>
+<tr><td class="mono">08</td><td><strong>DHCP ISC et DNS bind9</strong></td><td>LXC Debian, isc-dhcp-server et bind9 pour les clients</td><td class="mono c">—</td><td>Équipe</td></tr>
+<tr><td class="mono">09</td><td><strong>Serveur web Apache</strong></td><td>LXC ou VM Debian, apache2</td><td class="mono c">1</td><td>Équipe</td></tr>
+<tr><td class="mono">10</td><td><strong>Répartiteur HAProxy</strong></td><td>LXC Debian, haproxy devant les serveurs web</td><td class="mono c">2</td><td>Équipe</td></tr>
+<tr><td class="mono">11</td><td><strong>Bornes Wi-Fi et portail captif</strong></td><td>Points d'accès physiques, page d'authentification sécurisée</td><td class="mono c">1</td><td>Équipe</td></tr>
+<tr><td class="mono">12</td><td><strong>Inventaire et ticketing GLPI</strong></td><td>LXC Debian, Apache ou Nginx, MariaDB, PHP</td><td class="mono c">2</td><td>Équipe</td></tr>
+<tr><td class="mono">13</td><td><strong>Serveur mail</strong></td><td>VM dédiée, iRedMail (Postfix, Dovecot, Roundcube, MariaDB)</td><td class="mono c">—</td><td>Équipe</td></tr>
+<tr><td class="mono">14</td><td><strong>VLAN sur le cœur de réseau</strong></td><td>VLAN sur le switch manageable, ports trunk et access</td><td class="mono c">1</td><td>Équipe</td></tr>
+<tr><td class="mono">15</td><td><strong>Agrégation LACP</strong></td><td>Bonding Linux 802.3ad côté serveur, LAG côté switch</td><td class="mono c">2</td><td>Équipe</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="block">
+<div class="wrap two">
+<div>
+<div class="block-head"><span class="n">06</span><h2>Compétences E5 cochées</h2></div>
+<ul class="comps"><li><b>B1.1</b><span>Recenser et identifier les ressources numériques</span></li><li><b>B1.1</b><span>Mettre en place et vérifier les niveaux d'habilitation associés à un service</span></li><li><b>B1.1</b><span>Vérifier les conditions de la continuité d'un service informatique</span></li><li><b>B1.4</b><span>Analyser les objectifs et les modalités d'organisation d'un projet</span></li><li><b>B1.4</b><span>Planifier les activités</span></li><li><b>B1.5</b><span>Réaliser les tests d'intégration et d'acceptation d'un service</span></li><li><b>B1.5</b><span>Déployer un service</span></li></ul>
+</div>
+<div>
+<div class="block-head"><span class="n">07</span><h2>Documents</h2></div>
+<ul class="docs"><li><a href="docs/infra-m2l-repartition-des-lots.xlsx">Répartition des 15 lots (tableau de l'équipe)</a><span>XLSX</span></li><li><a href="infra-m2l.html#schema">Schéma réseau et plan VLAN</a><span>lien</span></li><li data-doc="PDF"><a href="docs/infra-m2l-procedure-proxmox.pdf">Procédure d'installation de Proxmox VE</a><span class="todo">à déposer</span></li><li data-doc="XML"><a href="docs/infra-m2l-config-pfsense.xml">Export de la configuration pfSense</a><span class="todo">à déposer</span></li></ul>
+</div>
+</div>
+</section>
+</main>
+<footer class="foot">
+<div class="wrap">
+<span>Portfolio · BTS SIO option SISR · épreuve E5 · session 2027</span>
+</div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
